@@ -37,6 +37,18 @@ footer{background:var(--c);border-top:1px solid var(--b);padding:24px 16px;text-
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 18px;border-radius:8px}
 @media(max-width:700px){.hero,form.f{grid-template-columns:1fr}.row{grid-template-columns:40px 1fr 1fr}.fld{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hb{background:radial-gradient(900px 400px at 90% -10%,#ffffff2a,transparent),linear-gradient(135deg,var(--a),#082f3a);color:#fff}
+.hb .hero{padding:72px 16px}.hb h1{font-size:clamp(2.2rem,6vw,4rem)}.hb small.u{color:#d8f0ee}
+.hb .panel{background:#ffffff1c;border:1px solid #fff4;backdrop-filter:blur(6px)}
+.btn.w{background:#fff;color:var(--a)}.hb .btn.o{border-color:#fff;color:#fff}
+.badge{display:inline-block;background:#fff2;border:1px solid #fff4;border-radius:99px;padding:4px 14px;font-size:.85rem;margin-bottom:14px}
+.ph{background:linear-gradient(135deg,var(--a),#082f3a);color:#fff;padding:44px 16px;text-align:center}.ph h1{margin:0}.ph small.u{color:#d8f0ee}
+.gal{columns:3 220px;gap:12px}.gal figure{margin:0 0 12px;break-inside:avoid;background:var(--c);border:1px solid var(--b);border-radius:12px;overflow:hidden;cursor:zoom-in}.gal img{width:100%;display:block}.gal figcaption{padding:8px 12px}
+.lb{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:99;cursor:zoom-out}.lb img{max-width:94vw;max-height:90vh;border-radius:8px}
+.chip{background:var(--c);color:var(--t);border:1px solid var(--b)}.chip.on{background:var(--a);color:#fff}
+.cta{background:var(--a);color:#fff;text-align:center;border-radius:20px;padding:40px 16px}.cta small.u{color:#e0f4f2}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why div{border-inline-start:4px solid var(--a);padding:6px 14px}
+nav a[href="#report"]{background:var(--a);color:#fff;padding:2px 12px;border-radius:8px}nav a.cur{color:var(--a);font-weight:700}
 </style></head>
 <body><div id="app"></div><div id="toast" hidden></div>
 <script>
@@ -46,22 +58,22 @@ const CFG={url:"https://kwjoskzrdacmktwhiikk.supabase.co",key:"sb_publishable_e_
 const LS=localStorage,$=s=>document.querySelector(s),on=!!CFG.url;
 const DEF={
  name:{en:"Easy Call Health Care",ur:"ایزی کال ہیلتھ کیئر"},
- tag:{en:"Home Service — Care at Your Doorstep",ur:"ہوم سروس — آپ کی دہلیز پر علاج"},
+ tag:{en:"Quality Care • Better Life • At Your Home",ur:"معیاری دیکھ بھال • بہتر زندگی • آپ کے گھر پر"},
  phone:"+92 306 1912314",wa:"923061912314",email:"easycallhealthcare.pk@gmail.com",
  fb:"https://www.facebook.com/share/19Nb1SVDDf/",
  addr:{en:"Bahawalpur, Punjab, Pakistan",ur:"بہاولپور، پنجاب، پاکستان"},
  hours:{en:"8:00 AM – 10:00 PM Daily",ur:"روزانہ صبح 8 سے رات 10 بجے تک"},
- founder:"Muhammad Ismail",
+ founder:"Muhammad Ismail",mission:{en:"To provide professional, compassionate and affordable healthcare at your doorstep.",ur:"آپ کی دہلیز پر پیشہ ورانہ، ہمدردانہ اور سستی طبی سہولت فراہم کرنا۔"},vision:{en:"To be a trusted name in home healthcare.",ur:"ہوم ہیلتھ کیئر میں ایک قابلِ اعتماد نام بننا۔"},
  quote:{en:"My mission is to provide professional, compassionate and affordable healthcare at your doorstep.",ur:"میرا مقصد آپ کی دہلیز پر پیشہ ورانہ، ہمدردانہ اور سستی طبی سہولت پہنچانا ہے۔"},
  about:{en:"Qualified male and female staff visit your home for nursing, sample collection and patient care.",ur:"تربیت یافتہ مرد و خواتین عملہ نرسنگ، سیمپل کلیکشن اور مریض کی دیکھ بھال کے لیے آپ کے گھر آتا ہے۔"},
- accent:"#0e7c7b",logo:"",
- stats:[{n:"5000+",en:"Happy patients",ur:"مطمئن مریض"},{n:"50+",en:"Trained staff",ur:"تربیت یافتہ عملہ"},{n:"25+",en:"Home services",ur:"گھریلو خدمات"},{n:"99%",en:"Satisfaction",ur:"اطمینان"}],
+ accent:"#0e7c7b",logo:"",portfolio:[],reviews:[],
+ stats:[],
  services:[
   {ic:"👨‍⚕️",en:"Nursing Care",ur:"نرسنگ کیئر",pr:""},{ic:"👴",en:"Elderly Care",ur:"بزرگوں کی دیکھ بھال",pr:""},
   {ic:"💉",en:"Injection / IV Drip",ur:"انجیکشن / ڈرپ",pr:""},{ic:"🩹",en:"Wound Dressing",ur:"زخم کی پٹی",pr:""},
   {ic:"🧪",en:"Lab Sample Collection",ur:"لیب سیمپل کلیکشن",pr:""},{ic:"❤️",en:"Vital Signs Check",ur:"بلڈ پریشر / شوگر چیک",pr:""}]
 };
-const U={home:["Home","ہوم"],services:["Services","خدمات"],book:["Book Now","بکنگ"],report:["Test Report","ٹیسٹ رپورٹ"],contact:["Contact","رابطہ"],
+const U={about:["About Us","ہمارے بارے میں"],mis:["Our mission","ہمارا مقصد"],vis:["Our vision","ہمارا وژن"],how:["How it works","طریقہ کار"],em:["Email (optional)","ای میل (اختیاری)"],sj:["Subject","موضوع"],ms:["Message","پیغام"],sendm:["Send message","پیغام بھیجیں"],thanks:["Message sent. We will contact you.","پیغام بھیج دیا گیا۔ ہم رابطہ کریں گے۔"],got:["Request received","درخواست موصول ہو گئی"],pend:["Status: New. Your visit is not confirmed until our team confirms it.","اسٹیٹس: نئی۔ ہماری ٹیم کی تصدیق تک وزٹ کنفرم نہیں ہے۔"],consent:["I agree to share my details for this visit.","میں اس وزٹ کے لیے اپنی معلومات دینے سے متفق ہوں۔"],area:["Area / City","علاقہ / شہر"],wno:["WhatsApp (optional)","واٹس ایپ (اختیاری)"],portfolio:["Portfolio","پورٹ فولیو"],all:["All","سب"],rev:["What patients say","مریض کیا کہتے ہیں"],vall:["All services","تمام خدمات"],cta:["Need care at home today?","آج گھر پر علاج چاہیے؟"],empty:["Portfolio coming soon.","پورٹ فولیو جلد شامل ہوگا۔"],badge:["Trusted home healthcare in Bahawalpur","بہاولپور میں بھروسے مند ہوم ہیلتھ کیئر"],home:["Home","ہوم"],services:["Services","خدمات"],book:["Book Now","بکنگ"],report:["Test Report","ٹیسٹ رپورٹ"],contact:["Contact","رابطہ"],
  call:["Call Now","کال کریں"],wa:["WhatsApp","واٹس ایپ"],why:["Why choose us","ہمیں کیوں چنیں"],founder:["Our founder","ہمارے بانی"],
  bk:["Book a home visit","گھر پر وزٹ بک کریں"],pn:["Patient name","مریض کا نام"],age:["Age","عمر"],gen:["Gender","جنس"],m:["Male","مرد"],f:["Female","خاتون"],
  ph:["Mobile number","موبائل نمبر"],sv:["Service","سروس"],dt:["Date","تاریخ"],tm:["Time","وقت"],ds:["Medical condition","بیماری / مسئلہ"],ad:["Full address","مکمل پتہ"],
@@ -75,55 +87,85 @@ const tx=o=>lang==='both'?`${esc(o.en)}<small class="u">${esc(o.ur)}</small>`:es
 const u=k=>tx({en:U[k][0],ur:U[k][1]});
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,2500)};
 async function sb(p,o={}){const r=await fetch(CFG.url+'/rest/v1/'+p,{...o,headers:{apikey:CFG.key,Authorization:'Bearer '+(tok||CFG.key),'Content-Type':'application/json',...(o.h||{})}});if(!r.ok)throw new Error(await r.text());const x=await r.text();return x?JSON.parse(x):null}
-const LK={bookings:'B',reports:'R'},rd=t=>JSON.parse(LS[LK[t]]||'[]');
+const LK={bookings:'B',reports:'R',messages:'M'},rd=t=>JSON.parse(LS[LK[t]]||'[]');
 const db={
  async list(t){return on?sb(t+'?order=created_at.desc'):rd(t)},
  async add(t,r){if(on)return sb(t,{method:'POST',body:JSON.stringify(r)});LS[LK[t]]=JSON.stringify([{...r,id:Date.now(),created_at:new Date().toISOString()},...rd(t)])},
+ async upd(t,id,p){if(on)return sb(t+'?id=eq.'+id,{method:'PATCH',body:JSON.stringify(p)});LS[LK[t]]=JSON.stringify(rd(t).map(x=>x.id==id?{...x,...p}:x))},
  async del(t,id){if(on)return sb(t+'?id=eq.'+id,{method:'DELETE'});LS[LK[t]]=JSON.stringify(rd(t).filter(x=>x.id!=id))}
 };
 async function boot(){if(on){try{const r=await sb('settings?id=eq.main');if(r[0])D=merge(DEF,r[0].data)}catch(e){}}render()}
 function setLang(v){lang=LS.lang=v;render()}
 function setTheme(){theme=LS.theme=theme=='dark'?'light':'dark';render()}
 function head(){return`<header><a class="brand" href="#home">${D.logo?`<img src="${D.logo}" alt="">`:'<i>✚</i>'}<span>${tx(D.name)}</span></a>
-<nav>${['home','services','book','report','contact'].map(k=>`<a href="#${k=='book'?'booking':k}">${u(k)}</a>`).join('')}</nav>
+<nav>${PG.map(k=>`<a href="#${k}" class="${pg()==k?'cur':''}">${u(k)}</a>`).join('')}</nav>
 <select aria-label="Language" onchange="setLang(this.value)">${[['en','English'],['ur','اردو'],['both','English + اردو']].map(x=>`<option value="${x[0]}" ${lang==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>
 <button onclick="setTheme()" aria-label="Theme">${theme=='dark'?'☀️':'🌙'}</button></header>`}
+const PG=['home','about','services','portfolio','book','contact','report'];let cat='all';
+const pg=()=>{const h=location.hash.slice(1);return PG.includes(h)?h:'home'};
+const S=[["Select your service","اپنی سروس چنیں"],["Submit booking","بکنگ جمع کرائیں"],["Receive confirmation","تصدیق حاصل کریں"],["Staff visits your home","عملہ آپ کے گھر آئے گا"],["Receive your service","سروس حاصل کریں"]];const W=[["Trained male & female staff","تربیت یافتہ مرد و خواتین عملہ"],["Safe, hygienic procedures","محفوظ اور صاف ستھرا طریقہ کار"],["On time at your doorstep","وقت پر آپ کے گھر"],["Clear, affordable prices","واضح اور مناسب قیمت"]];
 function render(){
  document.documentElement.dataset.theme=theme;document.documentElement.style.setProperty('--a',D.accent);
  document.body.dir=lang=='ur'?'rtl':'ltr';document.title=D.name.en;
  if(location.hash=='#admin'){wasAdmin=true;return admin()}
- wasAdmin=false;
- $('#app').innerHTML=head()+`
-<section class="hero" id="home"><div><h1>${tx(D.tag)}</h1><p>${tx(D.about)}</p>
-<p><a class="btn" href="tel:${esc(D.phone.replace(/\s/g,''))}">📞 ${u('call')}</a> <a class="btn o" href="https://wa.me/${esc(D.wa)}">💬 ${u('wa')}</a></p></div>
-<div class="panel"><ul>${D.services.map(s=>`<li>${esc(s.ic)} ${tx(s)}</li>`).join('')}</ul></div></section>
-<section><div class="stats">${D.stats.map(s=>`<div><b>${esc(s.n)}</b>${tx(s)}</div>`).join('')}</div></section>
-<section id="services"><h2>${u('services')}</h2><div class="grid">${D.services.map(s=>`<div class="card"><div class="ic">${esc(s.ic)}</div><h3>${tx(s)}</h3>${s.pr?`<div class="pr">${esc(s.pr)}</div>`:''}</div>`).join('')}</div></section>
+ wasAdmin=false;const p=pg(),tel=esc(D.phone.replace(/\s/g,''));
+ const svc=a=>`<div class="grid">${a.map(s=>`<div class="card"><div class="ic">${esc(s.ic)}</div><h3>${tx(s)}</h3>${s.pr?`<div class="pr">${esc(s.pr)}</div>`:''}<a href="#book">${u('book')}</a></div>`).join('')}</div>`;
+ const ph=k=>`<div class="ph"><h1>${u(k)}</h1></div>`;
+ const cta=`<section><div class="cta"><h2>${u('cta')}</h2><a class="btn w" href="tel:${tel}">📞 ${u('call')}</a> <a class="btn w" href="#book">${u('book')}</a></div></section>`;
+ let m='';
+ if(p=='home')m=`<div class="hb"><section class="hero"><div><span class="badge">${u('badge')}</span><h1>${tx(D.tag)}</h1><p>${tx(D.about)}</p>
+<p><a class="btn w" href="tel:${tel}">📞 ${u('call')}</a> <a class="btn o" href="https://wa.me/${esc(D.wa)}">💬 ${u('wa')}</a></p></div>
+<div class="panel"><ul>${D.services.slice(0,6).map(s=>`<li>${esc(s.ic)} ${tx(s)}</li>`).join('')}</ul></div></section></div>
+${D.stats.length?`<section><div class="stats">${D.stats.map(s=>`<div><b>${esc(s.n)}</b>${tx(s)}</div>`).join('')}</div></section>`:''}
+<section><h2>${u('services')}</h2>${svc(D.services.slice(0,6))}<p><a class="btn o" href="#services">${u('vall')}</a></p></section>
+<section><h2>${u('why')}</h2><div class="why">${W.map(w=>`<div>${tx({en:w[0],ur:w[1]})}</div>`).join('')}</div></section>
+${D.reviews.length?`<section><h2>${u('rev')}</h2><div class="grid">${D.reviews.map(r=>`<div class="card"><p>“${tx(r)}”</p><b>${esc(r.n)}</b></div>`).join('')}</div></section>`:''}
+<section><h2>${u('founder')}</h2><div class="card"><h3>${esc(D.founder)}</h3><p>“${tx(D.quote)}”</p></div></section>`+cta;
+ else if(p=='services')m=ph('services')+`<section>${svc(D.services)}</section>`+cta;
+ else if(p=='portfolio'){const cats=['all',...new Set(D.portfolio.map(x=>x.cat).filter(Boolean))];
+  m=ph('portfolio')+`<section>${cats.length>1?`<p>${cats.map(c=>`<button class="chip ${cat==c?'on':''}" data-c="${esc(c)}" onclick="cat=this.dataset.c;render()">${c=='all'?u('all'):esc(c)}</button>`).join(' ')}</p>`:''}<div class="gal">${D.portfolio.filter(x=>cat=='all'||x.cat==cat).map(x=>`<figure onclick="zoom(this)"><img src="${x.img}" alt="${esc(x.en)}" loading="lazy"><figcaption>${tx(x)}</figcaption></figure>`).join('')||`<p>${u('empty')}</p>`}</div></section>`}
+ else if(p=='about')m=ph('about')+`<section><p>${tx(D.about)}</p><div class="grid"><div class="card"><h3>${u('mis')}</h3><p>${tx(D.mission)}</p></div><div class="card"><h3>${u('vis')}</h3><p>${tx(D.vision)}</p></div></div></section>
 <section><h2>${u('founder')}</h2><div class="card"><h3>${esc(D.founder)}</h3><p>“${tx(D.quote)}”</p></div></section>
-<section id="booking"><h2>${u('bk')}</h2><form class="f" onsubmit="book(event)">
+<section><h2>${u('why')}</h2><div class="why">${W.map(w=>`<div>${tx({en:w[0],ur:w[1]})}</div>`).join('')}</div></section>
+<section><h2>${u('how')}</h2><div class="why">${S.map((w,i)=>`<div>${i+1}. ${tx({en:w[0],ur:w[1]})}</div>`).join('')}</div></section>`+cta;
+ else if(p=='book')m=ph('book')+`<section><h2>${u('bk')}</h2><form class="f" onsubmit="book(event)">
 <div><label>${u('pn')}</label><input name="name" required></div><div><label>${u('age')}</label><input name="age" type="number" required></div>
 <div><label>${u('gen')}</label><select name="gender"><option>${U.m[0]}</option><option>${U.f[0]}</option></select></div><div><label>${u('ph')}</label><input name="phone" type="tel" required></div>
+<div><label>${u('wno')}</label><input name="wa" type="tel"></div><div><label>${u('area')}</label><input name="area" required></div>
 <div class="w"><label>${u('sv')}</label><select name="service">${D.services.map(s=>`<option>${esc(s.en)}</option>`).join('')}</select></div>
 <div><label>${u('dt')}</label><input name="date" type="date" required></div><div><label>${u('tm')}</label><input name="time" type="time" required></div>
 <div class="w"><label>${u('ds')}</label><input name="disease" required></div><div class="w"><label>${u('ad')}</label><input name="address" required></div>
-<div class="w"><label>${u('msg')}</label><textarea name="msg" rows="2"></textarea></div><div class="w"><button>📲 ${u('send')}</button></div></form></section>
-<section id="report"><h2>${u('rp')}</h2><form class="f" onsubmit="findR(event)"><div><label>${u('code')}</label><input name="code" required></div>
-<div><label>${u('l4')}</label><input name="last4" maxlength="4" required></div><div class="w"><button>${u('find')}</button></div><div class="w" id="rres"></div></form></section>
-<section id="contact"><h2>${u('contact')}</h2><div class="grid">
-<div class="card">📞<br><a href="tel:${esc(D.phone.replace(/\s/g,''))}">${esc(D.phone)}</a></div><div class="card">✉️<br>${esc(D.email)}</div>
-<div class="card">📍<br>${tx(D.addr)}</div><div class="card">🕐<br>${tx(D.hours)}</div>${D.fb?`<div class="card"><a href="${esc(D.fb)}">Facebook</a></div>`:''}</div></section>
-<footer>© 2026 ${esc(D.name.en)} · <a href="#admin">Admin</a></footer>
-<div class="fab"><a href="https://wa.me/${esc(D.wa)}" aria-label="WhatsApp">💬</a><a href="tel:${esc(D.phone.replace(/\s/g,''))}" aria-label="Call" style="background:var(--a)">📞</a></div>`}
-async function book(e){e.preventDefault();const r=Object.fromEntries(new FormData(e.target));
- try{await db.add('bookings',r)}catch(x){}
- const m=`*New Booking*\nName: ${r.name}\nAge: ${r.age} (${r.gender})\nPhone: ${r.phone}\nService: ${r.service}\nDate/Time: ${r.date} ${r.time}\nProblem: ${r.disease}\nAddress: ${r.address}\n${r.msg}`;
- toast(U.sent[0]);window.open(`https://wa.me/${D.wa}?text=${encodeURIComponent(m)}`,'_blank')}
+<div class="w"><label>${u('msg')}</label><textarea name="msg" rows="2"></textarea></div>
+<div class="w"><label><input type="checkbox" name="consent" required style="width:auto"> ${u('consent')}</label></div><div class="w"><button>${u('book')}</button></div></form></section>`;
+ else if(p=='report')m=ph('report')+`<section><form class="f" onsubmit="findR(event)"><div><label>${u('code')}</label><input name="code" required></div>
+<div><label>${u('l4')}</label><input name="last4" maxlength="4" required></div><div class="w"><button>${u('find')}</button></div><div class="w" id="rres"></div></form></section>`;
+ else m=ph('contact')+`<section><div class="grid">
+<div class="card">📞<br><a href="tel:${tel}">${esc(D.phone)}</a></div><div class="card">💬<br><a href="https://wa.me/${esc(D.wa)}">${u('wa')}</a></div><div class="card">✉️<br><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></div>
+<div class="card">📍<br><a href="https://www.google.com/maps/search/${encodeURIComponent(D.addr.en)}" target="_blank" rel="noopener">${tx(D.addr)}</a></div><div class="card">🕐<br>${tx(D.hours)}</div>${D.fb?`<div class="card"><a href="${esc(D.fb)}">Facebook</a></div>`:''}</div></section>
+<section><form class="f" onsubmit="msgS(event)"><div><label>${u('pn')}</label><input name="name" required></div><div><label>${u('ph')}</label><input name="phone" type="tel" required></div>
+<div><label>${u('em')}</label><input name="email" type="email"></div><div><label>${u('sj')}</label><input name="subject" required></div>
+<div class="w"><label>${u('ms')}</label><textarea name="message" rows="3" required></textarea></div><div class="w"><button>${u('sendm')}</button></div></form></section>`;
+ $('#app').innerHTML=head()+m+`<footer>© 2026 ${esc(D.name.en)} · <a href="#admin">Admin</a></footer>
+<div class="fab"><a href="https://wa.me/${esc(D.wa)}" aria-label="WhatsApp">💬</a><a href="tel:${tel}" aria-label="Call" style="background:var(--a)">📞</a></div>`}
+function zoom(f){const o=document.createElement('div');o.className='lb';o.innerHTML=f.querySelector('img').outerHTML;o.onclick=()=>o.remove();document.body.appendChild(o)}
+function portHtml(){return `<h3>Add portfolio item</h3><form class="f" onsubmit="addP(event)"><div class="w"><input type="file" name="f" accept="image/*" required></div><div><input name="en" placeholder="Title (EN)" required></div><div><input name="ur" placeholder="عنوان (UR)"></div><div class="w"><input name="cat" placeholder="Category (e.g. Nursing, Lab, Events)"></div><div class="w"><button>+ Upload</button></div></form>
+<h3>Items (${D.portfolio.length})</h3><div class="grid">${D.portfolio.map((x,i)=>`<div class="card"><img src="${x.img}" alt="" style="width:100%;border-radius:8px"><b>${esc(x.en)}</b><br>${esc(x.cat)}<br><button onclick="delP(${i})">Delete</button></div>`).join('')}</div>`}
+function shrink(file,w,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,w/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(file)}
+function addP(e){e.preventDefault();const f=e.target;shrink(f.f.files[0],800,async img=>{D.portfolio.push({img,en:f.en.value,ur:f.ur.value||f.en.value,cat:f.cat.value});await save();admin()})}
+async function delP(i){if(confirm('Delete?')){D.portfolio.splice(i,1);await save();admin()}}
+async function book(e){e.preventDefault();const r=Object.fromEntries(new FormData(e.target));delete r.consent;
+ r.booking_id='ECH-'+Date.now().toString(36).toUpperCase().slice(-6);r.status='New';let ok=true;
+ try{await db.add('bookings',r)}catch(x){ok=false}
+ const m=`*New Booking ${r.booking_id}*\nName: ${r.name}\nAge: ${r.age} (${r.gender})\nPhone: ${r.phone}\nService: ${r.service}\nDate/Time: ${r.date} ${r.time}\nProblem: ${r.disease}\nAddress: ${r.address}, ${r.area}\n${r.msg}`;
+ e.target.outerHTML=`<div class="card"><h3>${u('got')}</h3><p>ID: <b>${esc(r.booking_id)}</b></p><p>${esc(r.name)} · ${esc(r.service)} · ${esc(r.date)} ${esc(r.time)}</p><p>${u('pend')}</p>${ok?'':'<p>⚠️ Not saved online. Please send on WhatsApp.</p>'}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${D.wa}?text=${encodeURIComponent(m)}">💬 ${u('wa')}</a></div>`}
+async function msgS(e){e.preventDefault();const f=e.target,r=Object.fromEntries(new FormData(f));r.status='New';try{await db.add('messages',r);f.reset();toast(U.thanks[0])}catch(x){toast('Failed to send')}}
+async function st(t,id,v){try{await db.upd(t,id,{status:v});toast('Updated ✔')}catch(x){toast('Failed')}}
 async function findR(e){e.preventDefault();const f=e.target,c=f.code.value.trim(),l=f.last4.value.trim();let r=[];
  try{r=on?await sb('rpc/get_report',{method:'POST',body:JSON.stringify({p_code:c,p_last4:l})}):rd('reports').filter(x=>x.code.toLowerCase()==c.toLowerCase()&&String(x.phone).slice(-4)==l)}catch(x){}
  $('#rres').innerHTML=r&&r[0]?`<b>${esc(r[0].patient)}</b> ${esc(r[0].note||'')}<br><a href="${esc(r[0].url)}" target="_blank" rel="noopener">${u('open')}</a>`:u('nf')}
 
 /* ===== ADMIN ===== */
-const F=[['name.en','Name (EN)'],['name.ur','نام (UR)'],['tag.en','Tagline (EN)'],['tag.ur','Tagline (UR)'],['phone','Phone'],['wa','WhatsApp (92306...)'],['email','Email'],['fb','Facebook link'],['addr.en','Address (EN)'],['addr.ur','Address (UR)'],['hours.en','Hours (EN)'],['hours.ur','Hours (UR)'],['founder','Founder name'],['quote.en','Founder quote (EN)'],['quote.ur','Founder quote (UR)'],['about.en','About (EN)'],['about.ur','About (UR)']];
+const F=[['name.en','Name (EN)'],['name.ur','نام (UR)'],['tag.en','Tagline (EN)'],['tag.ur','Tagline (UR)'],['phone','Phone'],['wa','WhatsApp (92306...)'],['email','Email'],['fb','Facebook link'],['addr.en','Address (EN)'],['addr.ur','Address (UR)'],['hours.en','Hours (EN)'],['hours.ur','Hours (UR)'],['founder','Founder name'],['quote.en','Founder quote (EN)'],['quote.ur','Founder quote (UR)'],['mission.en','Mission (EN)'],['mission.ur','Mission (UR)'],['vision.en','Vision (EN)'],['vision.ur','Vision (UR)'],['about.en','About (EN)'],['about.ur','About (UR)']];
 const gp=p=>p.split('.').reduce((o,k)=>o[k],D),sp=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],D)[l]=v};
 function sync(){document.querySelectorAll('[data-p]').forEach(i=>sp(i.dataset.p,i.value));document.querySelectorAll('[data-l]').forEach(i=>{D[i.dataset.l][i.dataset.i][i.dataset.k]=i.value})}
 async function login(e){e.preventDefault();const f=e.target;try{const r=await fetch(CFG.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({email:f.em.value,password:f.pw.value})});const j=await r.json();if(!j.access_token)throw 0;tok=sessionStorage.tok=j.access_token;admin()}catch(x){toast('Login failed')}}
@@ -140,18 +182,20 @@ async function admin(){
  <button onclick="add('services',{ic:'✚',en:'',ur:'',pr:''})">+ Add service</button>
  <h3>Numbers</h3>${D.stats.map((s,i)=>`<div class="row s">${['n','en','ur'].map(k=>`<input data-l="stats" data-i="${i}" data-k="${k}" value="${esc(s[k])}">`).join('')}<button onclick="rm('stats',${i})">✕</button></div>`).join('')}
  <button onclick="add('stats',{n:'',en:'',ur:''})">+ Add number</button>
+ <h3>Reviews</h3>${D.reviews.map((s,i)=>`<div class="row s">${['n','en','ur'].map(k=>`<input data-l="reviews" data-i="${i}" data-k="${k}" value="${esc(s[k])}" placeholder="${k=='n'?'Name':k=='en'?'Review (EN)':'Review (UR)'}">`).join('')}<button onclick="rm('reviews',${i})">✕</button></div>`).join('')}<button onclick="add('reviews',{n:'',en:'',ur:''})">+ Add review</button>
  <p><button onclick="save()">💾 Save all</button></p>`}
- else if(tab=='b'||tab=='r'){const t=tab=='b'?'bookings':'reports';let rows=[];try{rows=await db.list(t)}catch(x){b='Error: '+esc(x.message)}
+ else if(tab=='p'){b=portHtml()}
+ else if(tab=='b'||tab=='r'||tab=='m'){const t=tab=='b'?'bookings':tab=='m'?'messages':'reports';let rows=[];try{rows=await db.list(t)}catch(x){b='Error: '+esc(x.message)}
   if(tab=='r')b+=`<form class="f" onsubmit="addR(event)"><div><input name="code" placeholder="Report code" required></div><div><input name="patient" placeholder="Patient name" required></div><div><input name="phone" placeholder="Mobile" required></div><div><input name="url" placeholder="Report link (Google Drive etc.)" required></div><div class="w"><input name="note" placeholder="Note (optional)"></div><div class="w"><button>+ Add report</button></div></form>`;
-  b+=rows.map(r=>`<div class="card" style="margin:8px 0">${Object.entries(r).filter(([k])=>k!='id').map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}<button onclick="del('${t}','${r.id}')">Delete</button></div>`).join('')||'<p>Empty.</p>'}
+  b+=rows.map(r=>`<div class="card" style="margin:8px 0">${Object.entries(r).filter(([k])=>k!='id').map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}${t!='reports'?`<select onchange="st('${t}','${r.id}',this.value)">${(t=='bookings'?['New','Pending','Under Review','Confirmed','Staff Assigned','In Progress','Completed','Cancelled','Rejected']:['New','Read','Important','Resolved']).map(o=>`<option ${r.status==o?'selected':''}>${o}</option>`).join('')}</select> `:''}<button onclick="del('${t}','${r.id}')">Delete</button></div>`).join('')||'<p>Empty.</p>'}
  $('#app').innerHTML=h+`<div class="adm"><h2>Admin panel ${on?'':'(preview mode — data saved in this browser only)'}</h2>
- <div class="tabs">${[['s','Settings'],['b','Bookings'],['r','Reports']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="sync();tab='${t[0]}';admin()">${t[1]}</button>`).join('')}<button onclick="location.hash='';render()">← Site</button>${on?'<button onclick="logout()">Logout</button>':''}</div>${b}</div>`}
+ <div class="tabs">${[['s','Settings'],['p','Portfolio'],['b','Bookings'],['m','Messages'],['r','Reports']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="sync();tab='${t[0]}';admin()">${t[1]}</button>`).join('')}<button onclick="location.hash='';render()">← Site</button>${on?'<button onclick="logout()">Logout</button>':''}</div>${b}</div>`}
 function add(k,o){sync();D[k].push(o);admin()}function rm(k,i){sync();D[k].splice(i,1);admin()}
 async function save(){sync();LS.D=JSON.stringify(D);document.documentElement.style.setProperty('--a',D.accent);
  try{if(on)await sb('settings',{method:'POST',h:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'main',data:D})});toast('Saved ✔')}catch(x){toast('Save failed: '+x.message.slice(0,80))}}
 async function addR(e){e.preventDefault();try{await db.add('reports',Object.fromEntries(new FormData(e.target)));admin()}catch(x){toast('Failed: code may already exist')}}
 async function del(t,id){if(confirm('Delete?')){await db.del(t,id);admin()}}
 function logoUp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,256/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.logo=c.toDataURL('image/png');toast('Logo ready — press Save all')};im.src=r.result};r.readAsDataURL(f)}
-addEventListener('hashchange',()=>{if(location.hash=='#admin'||wasAdmin)render()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 boot();
 </script></body></html>
