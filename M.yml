@@ -1,0 +1,18 @@
+name: Medicine share links
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+permissions:
+  contents: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 make_links.py
+      - run: |
+          git config user.name "link-bot"
+          git config user.email "link-bot@users.noreply.github.com"
+          git add -A m
+          git diff --cached --quiet || (git commit -m "Update medicine links" && git push)
